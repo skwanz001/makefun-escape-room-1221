@@ -1,0 +1,192 @@
+/* The Clockmaker's Last Hour — one warm room against a cold night.
+   Palette: deep teal damask, walnut, brass, cream paper, burgundy. */
+:root {
+  --ink: #241a12;
+  --cream: #f3e7cf;
+  --paper: #efe0c0;
+  --brass: #c9963c;
+  --brass-bright: #e8bc66;
+  --teal: #173f3a;
+  --teal-deep: #0e2b28;
+  --walnut: #4a2e1b;
+  --burgundy: #6e2434;
+  --night: #0b141c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: radial-gradient(120% 100% at 50% 0%, #1c2b33 0%, var(--night) 70%);
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 10px;
+}
+#stage { width: min(1176px, 100%); }
+#hud {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 16px; padding: 2px 4px 8px;
+}
+#title-block h1 {
+  font-size: 26px; letter-spacing: .04em; font-weight: 600; color: var(--cream);
+}
+#title-block h1::after {
+  content: ""; display: block; height: 2px; margin-top: 4px;
+  background: linear-gradient(90deg, var(--brass), transparent 70%);
+}
+#objective { font-style: italic; color: #cdbb96; font-size: 14.5px; margin-top: 5px; }
+#hud-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.hud-stat {
+  text-align: center; border: 1px solid #6b5326; border-radius: 6px;
+  padding: 3px 12px 5px; background: rgba(20, 32, 36, .65);
+}
+.hud-label { display: block; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass-bright); }
+.hud-stat span:last-child { font-size: 18px; font-variant-numeric: tabular-nums; }
+button {
+  font-family: inherit; cursor: pointer; color: var(--cream);
+  background: linear-gradient(180deg, #5d4126, #43301c);
+  border: 1px solid var(--brass); border-radius: 6px;
+  padding: 8px 14px; font-size: 14px; letter-spacing: .03em;
+}
+button:hover { background: linear-gradient(180deg, #71502c, #503a20); }
+button:active { transform: translateY(1px); }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 2px; }
+#hint-btn.locked { opacity: .55; }
+
+#room-wrap {
+  position: relative; border: 3px solid #2c1d10; border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 0 0 1px #6b5326;
+  overflow: hidden; background: var(--teal-deep);
+}
+#room svg { display: block; width: 100%; height: auto; }
+.hotspot { cursor: pointer; }
+.hotspot .halo { opacity: 0; transition: opacity .18s ease; }
+.hotspot:hover .halo, .hotspot:focus .halo { opacity: 1; }
+.hotspot:focus { outline: none; }
+#tooltip {
+  position: absolute; pointer-events: none; z-index: 5;
+  background: rgba(24, 16, 9, .92); color: var(--cream);
+  border: 1px solid var(--brass); border-radius: 5px;
+  padding: 4px 10px; font-size: 13.5px; font-style: italic;
+  transform: translate(-50%, -130%); white-space: nowrap;
+}
+
+#pocket-bar {
+  display: flex; align-items: center; gap: 14px; padding: 10px 4px 2px;
+}
+#pocket-label { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--brass-bright); }
+#inventory { display: flex; gap: 8px; min-height: 52px; }
+.inv-slot {
+  width: 58px; height: 52px; border: 1px dashed #6b5326; border-radius: 7px;
+  background: rgba(20, 32, 36, .55); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px; padding: 2px;
+}
+.inv-slot.filled { border-style: solid; background: linear-gradient(180deg, #3d2c18, #2c1f10); }
+.inv-slot .inv-icon { font-size: 21px; line-height: 1; color: var(--brass-bright); }
+.inv-slot .inv-name { font-size: 9.5px; letter-spacing: .04em; color: #d9c69c; text-align: center; }
+#message { flex: 1; font-style: italic; color: #e6d5ae; font-size: 15.5px; min-height: 22px; }
+#message strong { color: var(--brass-bright); font-style: normal; }
+
+/* Zoom panels: a brass plate lifted out of the room. */
+#panel-backdrop, #intro, #win {
+  position: absolute; inset: 0; z-index: 8;
+  background: rgba(7, 12, 14, .58);
+  display: flex; align-items: center; justify-content: center;
+}
+#panel-backdrop[hidden], #win[hidden], #intro[hidden] { display: none; }
+#panel {
+  position: relative; width: min(520px, 92%);
+  background: linear-gradient(180deg, #f6ead0, #e9d7ae);
+  color: var(--ink); border: 2px solid var(--brass); border-radius: 10px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.7), inset 0 0 0 5px rgba(201,150,60,.25);
+  padding: 26px 30px 22px; text-align: center;
+  animation: panel-in .22s ease-out;
+}
+@keyframes panel-in { from { transform: translateY(10px) scale(.98); opacity: 0; } }
+#panel h2 { font-size: 23px; letter-spacing: .03em; margin-bottom: 6px; }
+#panel-note { font-style: italic; color: #5d4a2a; margin-top: 14px; font-size: 14.5px; min-height: 20px; }
+#panel-close {
+  position: absolute; top: 8px; right: 8px; width: 34px; height: 34px;
+  padding: 0; border-radius: 50%; font-size: 15px;
+}
+.panel-art { margin: 10px auto 4px; }
+.panel-art svg { display: block; margin: 0 auto; }
+.reading {
+  text-align: left; font-size: 16px; line-height: 1.55;
+  background: rgba(255,252,240,.55); border: 1px solid #c9b183;
+  border-radius: 6px; padding: 14px 18px; margin-top: 10px;
+}
+.reading .headline { font-size: 21px; font-weight: 700; text-align: center; letter-spacing: .02em; }
+.reading .dateline { text-align: center; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: #6b5326; margin: 4px 0 10px; }
+.reading em { color: #6e2434; }
+
+/* Symbol dials on the desk drawer. */
+.dial-row { display: flex; justify-content: center; gap: 26px; margin: 16px 0 6px; }
+.dial { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.dial-wheel {
+  width: 92px; height: 92px; border-radius: 50%; font-size: 44px; line-height: 1;
+  color: var(--brass-bright);
+  background: radial-gradient(circle at 35% 30%, #6b4c26, #38260f 72%);
+  border: 3px solid var(--brass);
+  box-shadow: inset 0 0 0 4px rgba(0,0,0,.35), 0 6px 14px rgba(0,0,0,.35);
+  transition: transform .16s ease;
+}
+.dial-wheel:hover { background: radial-gradient(circle at 35% 30%, #7d5a2e, #42300f 72%); }
+.dial-name { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #6b5326; }
+
+/* Keypad safe. */
+.keypad-display {
+  font-family: "Courier New", monospace; font-size: 34px; letter-spacing: .5em;
+  background: #1d2a24; color: #a8e6b0; border: 2px inset #6b5326; border-radius: 6px;
+  padding: 8px 0 8px .5em; margin: 12px auto; width: 240px; min-height: 62px;
+}
+.keypad-grid { display: grid; grid-template-columns: repeat(3, 74px); gap: 9px; justify-content: center; }
+.keypad-grid button { font-size: 21px; padding: 13px 0; font-family: Georgia, serif; }
+.keypad-grid button.wide { font-size: 14px; letter-spacing: .08em; }
+
+/* Clock setting. */
+.clock-controls { display: flex; justify-content: center; gap: 34px; margin-top: 12px; }
+.clock-controls .ctl { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.clock-controls .ctl span { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #6b5326; }
+.clock-controls button { width: 52px; font-size: 19px; padding: 7px 0; }
+
+/* Intro and win cards. */
+#intro, #win { z-index: 9; background: rgba(7, 12, 14, .45); }
+#intro-card, #win-card {
+  width: min(560px, 92%); text-align: center;
+  background: linear-gradient(180deg, rgba(26,42,40,.96), rgba(14,32,30,.96));
+  border: 2px solid var(--brass); border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.75);
+  padding: 34px 44px 30px; animation: panel-in .3s ease-out;
+}
+.intro-kicker { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--brass-bright); }
+#intro-card h2, #win-card h2 { font-size: 42px; line-height: 1.12; margin: 10px 0 14px; font-weight: 600; }
+.intro-story, .win-line { font-size: 16.5px; line-height: 1.6; color: #e6d5ae; }
+.intro-rules { list-style: none; margin: 18px 0 22px; font-size: 14.5px; line-height: 1.9; color: #cdbb96; }
+.intro-rules strong { color: var(--brass-bright); }
+#begin-btn, #again-btn {
+  font-size: 18px; padding: 13px 34px; letter-spacing: .05em;
+  background: linear-gradient(180deg, #8a5f24, #66450f); border-color: var(--brass-bright);
+}
+#win-stats { font-size: 19px; margin-bottom: 12px; color: var(--brass-bright); }
+
+/* Room life: pendulum, rain, lamp, cat. */
+.pendulum { transform-origin: 460px 214px; }
+.swinging .pendulum { animation: swing 2s ease-in-out infinite; }
+@keyframes swing { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+.rain-line { animation: rain-fall .9s linear infinite; }
+@keyframes rain-fall { from { transform: translateY(-14px); opacity: 0; } 25% { opacity: .8; } to { transform: translateY(46px); opacity: 0; } }
+.lamp-glow { animation: lamp-breathe 3.4s ease-in-out infinite; }
+@keyframes lamp-breathe { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+.cat-tail { transform-origin: 742px 648px; animation: tail-flick 5s ease-in-out infinite; }
+@keyframes tail-flick { 0%, 82%, 100% { transform: rotate(0deg); } 88% { transform: rotate(-9deg); } 94% { transform: rotate(5deg); } }
+.door-leaf { transform-origin: 1078px 470px; transition: transform 1.4s ease-in-out; }
+.escaped .door-leaf { transform: perspective(700px) rotateY(-72deg); }
+.painting { transition: transform .8s ease-in-out; }
+.painting-moved .painting { transform: translateX(-118px) rotate(-2deg); }
+.drawer-front { transition: transform .7s ease-in-out; }
+.drawer-open .drawer-front { transform: translateY(26px); }
+.shake { animation: shake .4s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .rain-line, .lamp-glow, .cat-tail, .swinging .pendulum { animation: none; }
+}

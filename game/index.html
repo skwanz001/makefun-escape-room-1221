@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Last Hour — an escape room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div id="title-block">
+      <h1>The Clockmaker's Last Hour</h1>
+      <p id="objective">The shop door is bolted. Three locks stand between you and the street.</p>
+    </div>
+    <div id="hud-right">
+      <div class="hud-stat"><span class="hud-label">Time</span><span id="clock-timer">00:00</span></div>
+      <div class="hud-stat"><span class="hud-label">Locks</span><span id="lock-count">0 / 3</span></div>
+      <button id="hint-btn" type="button" title="A hint, once the room has gone quiet">Hint</button>
+      <button id="sound-btn" type="button" title="Toggle sound">Sound on</button>
+      <button id="restart-btn" type="button" title="Start the night again">Restart</button>
+    </div>
+  </header>
+
+  <main id="room-wrap">
+    <div id="room"></div>
+    <div id="tooltip" hidden></div>
+    <div id="panel-backdrop" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <button id="panel-close" type="button" aria-label="Step back">✕</button>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+        <p id="panel-note"></p>
+      </section>
+    </div>
+    <div id="intro">
+      <div id="intro-card">
+        <p class="intro-kicker">An escape room in one frame</p>
+        <h2>The Clockmaker's<br>Last Hour</h2>
+        <p class="intro-story">Old Elias Vane locked his shop at midnight and never came back.
+        You are still inside. His pocket watch stopped at a minute he never
+        explained — and everything he hid, he hid in plain sight.</p>
+        <ul class="intro-rules">
+          <li><strong>Click</strong> anything that catches your eye. <strong>Tab</strong> walks the room too.</li>
+          <li>Three locks: a symbol dial, a stopped clock, a keypad safe.</li>
+          <li>What you find goes in your pockets, below. Click an item to use or read it.</li>
+        </ul>
+        <button id="begin-btn" type="button">Begin the hour</button>
+      </div>
+    </div>
+    <div id="win" hidden>
+      <div id="win-card">
+        <p class="intro-kicker">The bolt slides. Cold air. Rain.</p>
+        <h2>You are out.</h2>
+        <p id="win-stats"></p>
+        <p class="win-line">Behind you, every clock in the shop begins to tick again —
+        one minute late, and in no hurry at all.</p>
+        <button id="again-btn" type="button">Lock yourself in again</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="pocket-bar">
+    <span id="pocket-label">Pockets</span>
+    <div id="inventory"></div>
+    <p id="message" role="status" aria-live="polite">Click the room to look closer.</p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
